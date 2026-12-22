@@ -10,6 +10,15 @@ Versioning is described in the [CoolMS contributing guide](https://github.com/co
 history when this file was created. Every entry after that is written in the
 same commit as the change it describes.
 
+## Unreleased
+
+### Added
+
+- `Web\LinkSchemes`: the one rule for where a link a person wrote may lead. `ALLOWED` names the schemes (`http`,
+  `https`, `mailto`, `tel`), `of(address)` reads an address's scheme the way a browser does (whitespace, control
+  characters and case do not matter) and `allows(address)` answers for one address; an address with no scheme is
+  allowed. Additive.
+
 ## 2.0.0-alpha9 - 2026-10-28
 
 ### Added
