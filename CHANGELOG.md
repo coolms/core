@@ -18,6 +18,8 @@ same commit as the change it describes.
   `https`, `mailto`, `tel`), `of(address)` reads an address's scheme the way a browser does (whitespace, control
   characters and case do not matter) and `allows(address)` answers for one address; an address with no scheme is
   allowed. Additive.
+- `File\WholeFile::read(path)`: a file read to its end, or an `Exception\UnreadableFileException`. A read that breaks
+  off in the middle makes `file_get_contents()` answer the part it had, with no more than a notice. Additive.
 
 ## 2.0.0-alpha9 - 2026-10-28
 
