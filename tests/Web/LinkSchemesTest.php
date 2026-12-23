@@ -61,6 +61,33 @@ final class LinkSchemesTest extends TestCase
         yield 'a letter outside ASCII' => ["\u{0458}avascript:x"];
     }
 
+    /** @return iterable<string, array{string}> */
+    public static function protocolRelative(): iterable
+    {
+        yield 'two slashes' => ['//example.test/a'];
+        yield 'two backslashes' => ['\\\\server\\share'];
+        yield 'a slash and a backslash' => ['/\\example.test'];
+        yield 'a backslash and a slash' => ['\\/example.test'];
+        yield 'more slashes than two' => ['///example.test'];
+        yield 'a space before them' => [' //example.test'];
+        yield 'a tab between them' => ["/\t/example.test"];
+        yield 'a line break and a null byte between them' => ["/\r\n\0\\\\example.test"];
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function notProtocolRelative(): iterable
+    {
+        yield 'nothing' => [''];
+        yield 'one slash' => ['/'];
+        yield 'one backslash' => ['\\about'];
+        yield 'a path' => ['/about//team'];
+        yield 'a relative path' => ['about//team'];
+        yield 'an address in a query' => ['?next=//example.test'];
+        yield 'an anchor' => ['#//'];
+        yield 'an address with a scheme' => ['https://example.test'];
+        yield 'encoded slashes' => ['%2F%2Fexample.test'];
+    }
+
     #[Test]
     #[DataProvider('allowed')]
     public function aLinkMayLeadThere(string $address, string $scheme): void
@@ -83,6 +110,22 @@ final class LinkSchemesTest extends TestCase
     {
         self::assertNull(LinkSchemes::of($address));
         self::assertTrue(LinkSchemes::allows($address));
+    }
+
+    #[Test]
+    #[DataProvider('protocolRelative')]
+    public function anAddressThatLeavesTheSchemeToItsPageIsTold(string $address): void
+    {
+        self::assertTrue(LinkSchemes::isProtocolRelative($address));
+        self::assertNull(LinkSchemes::of($address));
+        self::assertTrue(LinkSchemes::allows($address), 'what it may lead to is asked apart');
+    }
+
+    #[Test]
+    #[DataProvider('notProtocolRelative')]
+    public function anyOtherAddressIsNot(string $address): void
+    {
+        self::assertFalse(LinkSchemes::isProtocolRelative($address));
     }
 
     #[Test]

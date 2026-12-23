@@ -20,6 +20,8 @@ same commit as the change it describes.
   allowed. Additive.
 - `File\WholeFile::read(path)`: a file read to its end, or an `Exception\UnreadableFileException`. A read that breaks
   off in the middle makes `file_get_contents()` answer the part it had, with no more than a notice. Additive.
+- `Web\LinkSchemes::isProtocolRelative(address)`: whether an address names a host without a scheme (`//host`, and the
+  `\\host` and `/\host` a browser reads as the same). For a caller that wants no link to another host. Additive.
 
 ## 2.0.0-alpha9 - 2026-10-28
 
